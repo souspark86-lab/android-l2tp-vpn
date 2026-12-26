@@ -1,5 +1,7 @@
 # Android L2TP/IPsec PSK VPN Client
 
+> **📥 [Скачать готовый APK (l2tp-vpn.apk)](https://github.com/souspark86-lab/android-l2tp-vpn/releases/latest/download/l2tp-vpn.apk)** — прямая ссылка для установки на Android (или откройте раздел **[Releases](https://github.com/souspark86-lab/android-l2tp-vpn/releases)**).
+
 Автономный Android VPN-клиент для протокола **L2TP/IPsec с общим ключом (PSK)** — работает на **Android 8–16** (включая Android 12+, где Google удалил встроенный L2TP/IPsec из системных настроек). Не требует root-прав.
 
 ## Возможности

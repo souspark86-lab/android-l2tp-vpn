@@ -6,6 +6,9 @@ on:
   pull_request:
     branches: [ main ]
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -29,8 +32,24 @@ jobs:
       - name: Build APK
         run: ./gradlew assembleRelease --no-daemon
 
-      - name: Upload APK
+      - name: Prepare APK filename
+        run: cp app/build/outputs/apk/release/app-release.apk l2tp-vpn.apk
+
+      - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
           name: l2tp-vpn-apk
-          path: app/build/outputs/apk/release/app-release.apk
+          path: l2tp-vpn.apk
+
+      - name: Publish GitHub Release with direct APK download
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if gh release view v1.0.0 >/dev/null 2>&1; then
+            gh release upload v1.0.0 l2tp-vpn.apk --clobber
+          else
+            gh release create v1.0.0 l2tp-vpn.apk \
+              --title "L2TP/IPsec VPN Client v1.0.0" \
+              --notes "Android-клиент L2TP/IPsec PSK (Android 8–16, без root). Скачайте файл **l2tp-vpn.apk** ниже и установите на телефон."
+          fi
