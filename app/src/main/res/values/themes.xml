@@ -1,0 +1,3 @@
+<resources>
+    <style name="Theme.AndroidL2tpVpn" parent="android:Theme.Material.NoActionBar" />
+</resources>
